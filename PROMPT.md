@@ -76,3 +76,33 @@ Three.js bestimmt die Blickrichtung und den Winkel zwischen Flugbahn und Ziel mi
 Der erste Flug zeigt den Kreis und endet auf dem Träger. Ein Sturzflug mit Schub prüft die Wolkenschicht und die Niederlage. Ein weiterer Anflug ohne Bremse muss zum Durchstarten führen, bevor die Landung mit Bremse gelingt. Nach der ersten Kurve zeichnen zwei Spuren den Kreis über den Wolken. Kurz darauf fällt der rote Jet rauchend zur Seite. Der Vergleich zeigt die Nahaufnahme des Absturzes. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Steuerung bildet ein Flugspiel ab. Wolken sind geschichtete Flächen. Der Träger fängt die Maschine in einem festen Bereich auf. Der Landeanflug beginnt nach der dritten Welle bereits ausgerichtet.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Fange die drei Jets ab und lande auf dem Träger. Nutze die Zielhilfe, um den Anflug auszurichten. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+Pfeile – Rollen und Höhe · J / Klick – Feuern, bei der Landung bremsen · Q halten – Zielhilfe · Umschalt – Schub
+
+Links steuern, rechts „Zielhilfe“ halten. Bei gelbem Visier feuern. „Feuer“ bremst beim Landen.
+
+### Was sich im Spiel gezeigt hat
+
+Über dem Träger bekommt die Feuertaste eine zweite Aufgabe. Die Hilfe beschreibt den Wechsel zur Bremse vor dem ersten Start.
+
+Eine tiefere violette Himmelsfarbe trennt die hellen Wolken von den Flügeln. Der Blick im Hochformat rückt die Maschine aus dem Bereich der Starttasten.
+
+### Wiederholbare Prüfung
+
+Die Zielhilfe halten, bei gelbem Visier feuern und beim Anflug mit derselben Taste bremsen. Das Ergebnis auf dem Flugdeck prüfen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 6 von 12, Spielschritt 947 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Wolkenstaffel vor der Änderung](bilder/steuerung-vorher.jpg) | ![Wolkenstaffel nach der Änderung](bilder/steuerung-nachher.jpg) |

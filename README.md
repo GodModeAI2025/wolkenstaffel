@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/wolkenstaffel/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Drei rote Jets greifen nacheinander an. Rolle in die Kurve, halte die Maschine vor dir im gelben Visier und feuere. Beim letzten Angriff gibt der Träger das Flugdeck frei.
 
 ## Start und Steuerung

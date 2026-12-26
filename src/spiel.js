@@ -124,13 +124,13 @@ function wisps(seed){
 }
 function atmosphere(){
   light=world({top:'#311958',horizon:'#ffac88',ground:'#392769',ambient:'#c1d5ff',light:'#ffce94',
-    sun:[-49,19,-139],shadow:24,map:1024,density:.000233,fog:'#ee99ac',hemi:1.93,reflect:.56,power:3.26,glow:1.25,far:22000,exposure:1.04,
+    sun:[-49,19,-139],shadow:24,map:1024,density:.000233,fog:'#ee99ac',hemi:1.69,reflect:.71,power:3.73,glow:1.25,far:22000,exposure:1.04,
     skyPaint(c,w,h){
       const f=c.createLinearGradient(0,h*.21,0,h*.54);
-      for(const [k,v] of [[0,'#28184a'],[.46,'#69479a'],[.68,'#b9639c'],[.81,'#ff9677'],[.89,'#ffce99'],[1,'#98729e']])f.addColorStop(k,v);
+      for(const [k,v] of [[0,'#28184a'],[.46,'#524398'],[.68,'#b45996'],[.81,'#ff9677'],[.89,'#ffce99'],[1,'#98729e']])f.addColorStop(k,v);
       c.fillStyle=f;c.fillRect(0,0,w,h*.526);
       for(let j=0;j<300;j++){
-        c.fillStyle='rgba(255,230,218,'+rng(.024,.14)+')';c.fillRect(rng(0,w),rng(.28,.49)*h,rng(13,66),rng(.25,1.11));
+        c.fillStyle='rgba(255,230,218,'+rng(.036,.174)+')';c.fillRect(rng(0,w),rng(.28,.49)*h,rng(13,66),rng(.25,1.11));
       }
     }});
   camera.near=.82;
@@ -456,7 +456,7 @@ function cameraPath(p,intro,dt){
   let fov=49.75+p.speed*.071,roll=-p.bank*.242;
   if(intro){
     at=p.pos.clone().addScaledVector(right(p.angle),8).addScaledVector(ahead,-16.5*scale).addScaledVector(up,6*scale);
-    look=p.pos.clone().addScaledVector(up,narrow?4.65:-.3).addScaledVector(right(p.angle),narrow?0:-7);
+    look=p.pos.clone().addScaledVector(up,narrow?-4.7:-.3).addScaledVector(right(p.angle),narrow?0:-7);
     roll=.045;
   }else if(down>.29){
     const shift=smooth(.29,.91,down)*(1-smooth(2.84,3.32,down));
@@ -575,7 +575,7 @@ function overlay(c,w,h){
 run({id:'wolkenstaffel',duo,title:'Wolken\nstaffel',over:'Sonnenuntergang  /  Südpazifik',start:'Abheben',
   text:'Drei Wellen. Zwei Triebwerke. Eine Landung auf dem Träger, bevor die Sonne versinkt.',
   aside:'Rechts eindrehen. Halte den roten Jet im Kreis und feuere, sobald das Visier gelb wird. Q hilft beim Anflug.',
-  keys:'Pfeile   Rollen und Höhe      Q   Zielhilfe      J / Klick   Feuer oder Bremse      ⇧   Schub',
-  phone:'Links steuern, rechts die Zielhilfe halten. Feuer bremst beim Landeanflug.',
+  controls:[['Pfeile','Rollen und Höhe'],['J / Klick','Feuern, bei der Landung bremsen'],['Q halten','Zielhilfe'],['Umschalt','Schub']],
+  phone:'Links steuern, rechts „Zielhilfe“ halten. Bei gelbem Visier feuern. „Feuer“ bremst beim Landen.',
   actions:[['KeyQ','Zielhilfe','Q'],['ShiftLeft','Schub','⇧'],['KeyJ','Feuer','J']],
   mouseKey:'KeyJ',mouseAxis:true,maxRatio:1.45,setup,reset,tick,draw,overlay});

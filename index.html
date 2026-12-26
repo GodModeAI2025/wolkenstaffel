@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OvfV2HYDMbt2/LJquVRgFEScm0cuW/ARhfSrLYQxD94=' 'sha256-rDzfgsbSlcrTghq5yGxEssbGVtXpfn60U4Czw+hxJ0w=' 'sha256-keuQHws1Mav1qdjUW1DUPlj6GELM9WRqdk6t3CQYpPI='; style-src 'unsafe-inline'; img-src data: blob:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OvfV2HYDMbt2/LJquVRgFEScm0cuW/ARhfSrLYQxD94=' 'sha256-rDzfgsbSlcrTghq5yGxEssbGVtXpfn60U4Czw+hxJ0w=' 'sha256-Ovzh1d/6qX64CwtAQuuE31OOlG2CsDA788juelPlZWk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a22">
 <meta name="referrer" content="no-referrer">
@@ -24,7 +24,7 @@ button:disabled{opacity:.42;cursor:default}
 #overlay,#interface,#hud,#coach,#flash,#panels,#touch{pointer-events:none}
 #interface{isolation:isolate}#interface button,#interface [role=button]{pointer-events:auto}
 #gameTools,.row,.pill,.action,.primary,.panel-buttons,#touch{display:flex;align-items:center;gap:9px}
-#gameTools{position:absolute;right:var(--space);top:var(--pad-top);z-index:5}
+#gameTools{position:absolute;right:max(var(--space),env(safe-area-inset-right));top:var(--pad-top);z-index:5}
 .tool,.action,.pill{min-height:44px;min-width:44px;border-radius:50px;border:1px solid #fff4;background:#0913208c;color:white;justify-content:center;backdrop-filter:blur(10px)}
 .tool{display:grid;place-items:center}
 .tool svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
@@ -33,7 +33,7 @@ button:disabled{opacity:.42;cursor:default}
 .secondary{border-radius:10px;padding:12px 17px;border:1px solid #fff6;color:white;background:#09162661}
 button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(hover:hover){.primary:hover{filter:brightness(1.09)}.tool:hover,.action:hover,.secondary:hover{background:#091626ca;border-color:var(--accent)}}
-#hud{position:absolute;left:var(--space);right:var(--space);top:var(--pad-top);text-shadow:0 2px 6px #04122183}
+#hud{position:absolute;left:max(var(--space),env(safe-area-inset-left));right:max(var(--space),env(safe-area-inset-right));top:var(--pad-top);text-shadow:0 2px 6px #04122183}
 #hud .item{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 #hud .stats{display:flex;align-items:flex-start;gap:clamp(13px,3.8vw,60px);padding-right:104px}
 .label,.eyebrow{font-weight:760;text-transform:uppercase;letter-spacing:.13em;font-size:.73rem}
@@ -43,11 +43,11 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 .meter i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left center}
 #flash{position:absolute;left:50%;top:20%;transform:translateX(-50%);text-align:center;max-width:90%;font:900 clamp(22px,3vw,48px)/1.1 var(--display);white-space:pre-line;text-shadow:0 1px 18px #09111ec2;letter-spacing:-.03em}
 #coach{position:absolute;bottom:var(--pad-low);left:50%;transform:translateX(-50%);width:max-content;max-width:min(660px,92vw);text-align:center;padding:11px 17px;background:#08121fbe;border:1px solid #ffffff36;backdrop-filter:blur(8px);border-radius:14px;line-height:1.6;color:#fffbef;font-size:.96rem;white-space:pre-line}
-#touch{position:absolute;right:var(--space);bottom:var(--pad-low);flex-flow:row-reverse wrap;max-width:min(480px,65%);justify-content:flex-start;align-items:end}
+#touch{position:absolute;right:max(var(--space),env(safe-area-inset-right));bottom:var(--pad-low);flex-flow:row-reverse wrap;max-width:min(480px,65%);justify-content:flex-start;align-items:end}
 #touch .action{padding:10px 15px;font-size:.96rem;font-weight:640;gap:7px}
 .action kbd{font:600 .83rem/1.15 var(--font);border:1px solid #fff7;border-bottom-width:2px;min-width:18px;border-radius:5px;padding:2px 4px}
 .action.pressed{background:var(--accent);color:var(--deep);border-color:transparent}
-#stick{position:absolute;left:22px;bottom:var(--pad-low);width:105px;height:105px;border:1px solid #ffffff61;border-radius:100px;background:#1018234e;display:grid;place-items:center;pointer-events:none}
+#stick{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:var(--pad-low);width:105px;height:105px;border:1px solid #ffffff61;border-radius:100px;background:#1018234e;display:grid;place-items:center;pointer-events:none}
 #stick span{display:block;width:44px;height:44px;border-radius:55px;background:#ffffff48;border:1px solid #fffc;box-shadow:0 6px 15px #10141d20}
 #panels{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;overflow:auto;background:linear-gradient(90deg,rgba(5,14,24,.76),rgba(8,18,24,.22) 46%,transparent 78%)}
 #card{width:min(630px,84vw);display:grid;gap:21px;align-content:center;justify-items:start;text-align:left;padding-block:4vh;color:white;pointer-events:auto}
@@ -84,7 +84,7 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(max-height:520px) and (orientation:landscape){
  :root{--space:14px}#card,#panels:not(.intro):not(.ending) #card{gap:10px;padding-block:18px}#lead{font-size:1rem}
  #card h1,#panels:not(.intro) h1{font-size:clamp(36px,11vh,63px)}#aside{font-size:.85rem}
- #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--space);max-width:43vw;font-size:.79rem}
+ #panels{align-content:safe center;justify-items:center}#coach{bottom:var(--pad-low);max-width:43vw;font-size:.79rem}
  #stick{width:90px;height:90px}#touch{max-width:42vw}#touch .action{min-height:46px}
  #flash{font-size:1.45rem}
 }
@@ -98,12 +98,13 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
 @media(min-width:861px) and (max-width:1260px){#coach{left:36%;max-width:50vw}}
 @media(max-width:860px){#coach{max-width:90vw;bottom:calc(var(--pad-low) + 129px)}}
 @media(max-width:660px){#card h1{font-size:15.9vw}#hud .stats{gap:9px;display:grid;grid-template-columns:repeat(2, minmax(68px,93px))}#hud .num{font-size:16px}#hud .label{font-size:10px}}
-@media(max-height:520px){#coach{left:37%;max-width:41vw;bottom:var(--pad-low);font-size:.78rem}#card h1{font-size:13vh}}
+@media(max-height:520px) and (orientation:landscape){#coach{left:37%;max-width:41vw;bottom:var(--pad-low);font-size:.78rem}#card h1{font-size:13vh}}
 @media(max-width:660px) and (orientation:portrait){#coach{top:calc(var(--pad-top) + 99px);bottom:auto;line-height:1.28;padding:8px 11px;font-size:.81rem}}
 @media(max-height:520px) and (orientation:landscape){#coach{left:37%;max-width:45vw;font-size:.73rem;padding:6px 9px}}
 
 #hud .stats{max-width:calc(100% - 96px);width:fit-content;padding-right:0;background:#1b1e3cc4;border-radius:3px;box-shadow:0 0 0 7px #1b1e3cc4}
 
+@media(max-height:520px) and (orientation:landscape){#coach{top:auto;bottom:var(--pad-low);left:max(120px,98px + env(safe-area-inset-left));right:calc(min(42vw,480px) + max(22px,8px + env(safe-area-inset-right)));width:auto;max-width:520px;transform:none;padding:6px 8px;line-height:1.26}}
 #panels .secondary[data-online]{font-size:.96rem;min-height:50px;background:#0b1c2bd9;box-shadow:none;border:1px solid #fff9}
 @media(max-width:405px){
 #panels.intro .panel-buttons{gap:7px;max-width:100%}#panels.intro .panel-buttons button{padding:10px 11px;font-size:.885rem;min-height:46px;gap:7px}
@@ -135,6 +136,15 @@ button:active,.action.pressed{transform:translateY(1px);filter:brightness(.83)}
  body.touch #panels:is(.controls,.paused) #slot{display:none}
  #slot dl{font-size:.87rem;gap:4px 10px}
  #slot dt{padding:2px 6px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #panels.intro #card{width:min(74vw,510px);gap:6px;padding-left:6px;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+ #panels.intro #eyebrow{max-width:calc(100vw - 208px);font-size:11px;line-height:1.15;padding-block:3px}
+ #panels.intro #card h1{font-size:clamp(28px,13svh,43px)}
+ #panels.intro #lead{max-width:100%;font-size:15px;line-height:1.25}
+ #panels.intro .panel-buttons{margin-top:0}
+ #panels.intro .panel-buttons button{padding:7px 10px;min-height:44px}
+ #panels.intro #aside{max-width:100%;font-size:13px;line-height:1.25}
 }
 </style>
 </head>
@@ -4087,8 +4097,9 @@ void main() {
 #duoBadge:before{content:'';flex:none;width:8px;height:8px;background:#7ffed4;border-radius:50%}
 #duoBadge[hidden],body:has(#duo[open]) #duoBadge{display:none!important}
 @media(min-width:861px) and (hover:hover) and (pointer:fine){body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
-@media(max-width:860px),(pointer:coarse){#duoBadge{font-size:11px;max-width:min(75vw,330px);bottom:calc(127px + env(safe-area-inset-bottom));padding:6px 11px}body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
-@media(max-height:500px){#duo{padding:15px 19px}#duo p,#duo .duoNote{margin:5px 0}#duo .duoActions{margin:10px 0 0}#duoBadge{bottom:12px;max-width:34vw;left:42%}}
+@media(max-width:860px),(pointer:coarse){#duoBadge{font-size:11px;max-width:min(75vw,330px);bottom:calc(124px + var(--pad-low,16px));padding:6px 11px}body:has(#duoBadge:not([hidden])) #coach{display:none!important}}
+@media(max-height:500px){#duo{padding:15px 19px}#duo p,#duo .duoNote{margin:5px 0}#duo .duoActions{margin:10px 0 0}}
+@media(max-height:500px) and (orientation:landscape){#duoBadge{bottom:max(12px,env(safe-area-inset-bottom));max-width:32vw;left:42%}}
 `,sa=i=>Array.isArray(i)&&i.length<=740&&i.every(e=>Number.isFinite(e)&&Math.abs(e)<1e10);function kp(i){let e=document.createElement("style");e.textContent=kg,document.head.append(e);let t=document.createElement("dialog"),n=document.createElement("button");t.id="duo",t.setAttribute("aria-labelledby","duoTitle"),t.innerHTML='<div class="network">Online · Zwei Geräte</div><h2 id="duoTitle"></h2><p id="duoLead"></p><div id="duoSlot"></div><p role="status" id="duoStatus"></p><div class="duoActions"></div>',n.id="duoBadge",n.type="button",n.hidden=!0,n.title="Online-Partie pausieren",document.body.append(t,n);let r=F=>t.querySelector(F),s=r("h2"),a=r("#duoLead"),o=r("#duoSlot"),c=r("[role=status]"),l=r(".duoActions"),h,u,d,p,m,v,f,g,_,x,y="",T,E,P=!1,B=!1,D=!1,V=()=>new URLSearchParams(location.hash.slice(1)).get("duo"),H=F=>typeof F=="string"&&/^[a-f0-9]{32}$/.test(F);function O(F){c.textContent=F}function j(F,R,z=""){y=t.dataset.step=F,s.textContent=R,a.textContent=z,O(""),l.replaceChildren(),o.replaceChildren(),t.open||t.showModal(),t.scrollTop=0,n.hidden=!0}function G(F,R,z,J=!1,ae=l){let K=document.createElement("button");return K.type="button",K.dataset.action=F,K.textContent=R,J&&(K.dataset.main=""),K.onclick=()=>{i.audio?.(),z(K)},ae.append(K),K}function Z(){clearInterval(v),clearTimeout(g),clearInterval(f)}function q(F,R={}){return!!u?.send({op:F,round:$.round,...R})}function ie(){Z(),h?.end(),h=null,u=d=null,Object.assign($,{active:!1,hold:!1,seat:0,round:"",there:null,ended:!1}),T=E=null,D=P=B=!1,m=null,n.hidden=!0,y="",delete document.body.dataset.duo}function Q(F=!0){F&&u&&q("leave");let R=$.active;if(ie(),t.close(),V()!==null)try{history.replaceState(null,"",location.pathname+location.search)}catch{}R&&i.leave()}function ue(){G("leave",$.active?"Partie verlassen":"Zurück",()=>Q())}function _e(){if(!p||$.seat!==0)return;let F=document.createElement("div");F.className="duoLink";let R=document.createElement("input");R.value=p,R.readOnly=!0,R.setAttribute("aria-label","Einladungslink"),R.type="url",R.onclick=()=>R.select(),F.append(R),o.append(F),G("copy","Kopieren",async J=>{try{await navigator.clipboard.writeText(p),J.textContent="Kopiert"}catch{R.select(),O("Link markiert. Wähle im Gerätemenü „Kopieren“.")}},!1,F);let z=document.createElement("p");z.className="duoNote",z.textContent="Teile den Link privat. Wer ihn hat, kann den freien Platz belegen. Lass diesen Tab offen.",o.append(z)}function ve(){j("wait","Dein Raum ist offen","Schick den Link an eine Person auf einem zweiten Gerät."),_e(),O("Warte auf den zweiten Platz …"),ue()}function Te(F=!1){j("lobby",$.seat?"Platz 2 ist deiner":"Beide sind da",i.about),F&&O("Die andere Seite hat neu geladen. Beginnt die Runde gemeinsam von vorn."),$.seat?F||O("Die andere Person kann die Partie jetzt starten."):G("start","Gemeinsam starten",()=>ye(!1),!0),ue()}function re(){!h||!$.active||!u||($.hold=!0,i.freeze?.(),clearInterval(v),clearTimeout(g),j("pause","Gemeinsame Pause",i.keys||i.about),G("resume","Fortsetzen",()=>{$.host?ye(!0):q("resume")},!0),$.seat||_e(),ue())}function oe(){!$.active||$.hold||$.ended||!u||(q("pause"),re())}function se(){h&&(clearInterval(v),clearTimeout(g),$.active&&($.hold=!0,i.freeze?.()),j("lost","Verbindung unterbrochen","Die Partie wartet. Die Verbindung wird automatisch neu aufgebaut."),$.seat?G("retry","Erneut versuchen",()=>h?.retryNow(),!0):_e(),ue())}function ye(F){!u||$.seat||(F||($.round=sr()),D=F,x=performance.now(),j("ready","Gleich geht es los","Warte auf das zweite Gerät …"),ue(),q("prepare",{resume:F}),clearTimeout(g),g=setTimeout(()=>{y==="ready"&&u?.close()},9e3))}function Re(F,R){clearTimeout(g),clearInterval(v),j("count","2",F?"Weiter geht’s":"Gemeinsamer Start");let z=performance.now()+R;v=setInterval(()=>{if(!u||y!=="count"){clearInterval(v);return}let J=z-performance.now();if(s.textContent=String(Math.max(1,Math.ceil(J/1e3))),!(J>0)){if(clearInterval(v),t.close(),y="run",F||($.ended=!1,T=E=null,P=B=!1,$.there=null),$.active=!0,$.hold=!1,document.body.dataset.duo=String($.seat+1),F&&$.ended){S();return}F?i.thaw?.():i.start(),b(),document.hidden&&oe()}},19)}function b(){if(!$.active||$.hold||$.ended||t.open)return;let F=i.badge?.($.there,!!E)||"Zu zweit · "+($.seat?"Platz 2":"Platz 1");F!==n.textContent&&(n.textContent=F),n.hidden=!!i.hideBadge?.()}function S(){let F=i.shared,R=!!E||F,z=K=>i.rank?i.rank(K.values,K.won):K.values[0],J=F||!E?0:z(T)-z(E),ae=F?i.outcome?.(T.won,T.values)||T.title:R?J===0?"Gleichstand":J>0?"Du gewinnst":"Platz zwei":"Dein Ergebnis";if(j("results",ae,F?T.text:R?i.rule:"Die andere Person spielt noch. Ihr Stand wird weiter aktualisiert."),!F){let K=document.createElement("div");K.className="duoScores",K.innerHTML="<div>Du<b></b></div><div>Gegenüber<b></b></div>",K.firstElementChild.querySelector("b").textContent=i.show(T.values),K.lastElementChild.querySelector("b").textContent=E?i.show(E.values):$.there?i.show($.there):"…",o.append(K)}R&&(P||G("again","Revanche",()=>{P=!0,q("again"),S(),k()},!0),P?O("Warte auf das zweite Ja …"):B&&O("Die andere Person möchte noch einmal spielen.")),ue()}function k(){P&&B&&$.host&&ye(!1)}function L(F,R,z){if(!$.active||$.ended)return;let J=i.read?.()||[];$.ended=!0,T={won:F,values:J,title:R,text:z},i.freeze?.(),q("end",{won:F,values:J}),S()}function M(){ie(),i.leave(),j("closed","Partie beendet","Die andere Person hat den Raum verlassen."),G("leave","Zum Start",()=>Q(!1),!0)}function A(F,R){if(F!==u)return;_=performance.now();let z=R.op;if(z==="leave"){M();return}if(z==="hello"&&H(R.serial)){let J=!!d&&d!==R.serial;d=R.serial,!J&&$.active&&R.round===$.round&&R.active===!0?$.ended?($.hold=!1,q("end",{won:T.won,values:T.values}),S()):re():Te(J||$.active||R.active);return}if(d){if(z==="prepare"&&$.seat&&H(R.round)&&typeof R.resume=="boolean"){if(R.resume&&(!$.active||R.round!==$.round||!$.hold&&!$.ended)||!R.resume&&!["lobby","results","ready"].includes(y)||!R.resume&&y==="results"&&!P)return;$.round=R.round,D=R.resume,j("ready","Beide bereit"),q("ack");return}if(R.round===$.round){if(z==="ack"&&y==="ready"&&!$.seat){let J=Math.min(500,Math.round((performance.now()-x)/2));q("go",{delay:1900-J}),Re(D,1900);return}if(z==="go"&&y==="ready"&&$.seat&&Number.isInteger(R.delay)&&R.delay>=1400&&R.delay<=1900){Re(D,R.delay);return}if($.active)if(z==="state"&&sa(R.values)&&!E&&!$.hold){if(i.accept&&!i.accept(R.values))return;if($.there=R.values,i.receive?.(R.values),b(),$.ended&&!i.shared&&y==="results"){let J=o.querySelector(".duoScores div:last-child b");J&&(J.textContent=i.show(R.values))}}else if(z==="end"&&sa(R.values)&&typeof R.won=="boolean")if(i.shared)$.guest&&!$.ended&&(!i.acceptEnd||i.acceptEnd(R.values))&&(i.final?.(R.won,R.values),$.ended=!0,T={won:R.won,values:R.values,title:R.won?"Geschafft":"Runde beendet",text:i.summary?.(R.values)||i.rule},i.freeze?.(),S());else{if(i.accept&&!i.accept(R.values))return;E={won:R.won,values:R.values},$.there=R.values,$.ended?S():b()}else z==="pause"&&!$.hold&&!E?re():z==="resume"&&$.host&&(y==="pause"||$.ended)?ye(!0):z==="again"&&y==="results"?(B=!0,S(),k()):z==="action"&&!$.hold&&!$.ended&&sa(R.values)&&i.action?.(R.values)}}}async function U(F){let R=!!F,z;try{z=zp(r("#duoServer").value.trim(),r("#duoName").value,r("#duoPass").value)}catch(ae){O(ae.message);return}ie(),$.seat=R?1:0,m=sr(),j("connect",R?"Du trittst bei":"Raum wird erstellt","Die Geräte suchen eine direkte Verbindung."),ue();let J=new Ml({id:i.id,host:!R,key:F||sr(),turn:z},{status(ae){h===J&&!u&&O(ae)},ready(ae){if(h!==J||d||u)return;let K=new URL(location.protocol==="file:"?"https://godmodeai2025.github.io/"+i.id+"/":location.origin+location.pathname);K.hash="duo="+ae,p=K.href,ve()},retry(){h===J&&se()},up(ae){if(h!==J||u){ae.close();return}u=ae,_=performance.now(),q("hello",{serial:m,active:$.active})},message(ae,K){h===J&&A(ae,K)},down(ae){h!==J||ae!==u||(u=null,se())}});h=J;try{if(await J.run(),h!==J)return;f=setInterval(()=>{if(u){if(performance.now()-_>14e3){u.close();return}q("alive")}},3600)}catch(ae){h===J&&O(ae.message||"Die Verbindung ist fehlgeschlagen.")}}function I(){let F=V();if(F!==null&&!H(F)){j("invalid","Unvollständige Einladung","Lass dir den vollständigen Link schicken."),ue();return}j("setup",F?"Einladung zum Spiel":"Online zu zweit",i.about),o.innerHTML=`<p class="duoNote">Zwei Geräte mit Internet. Für die Verbindung verwenden wir PeerJS Cloud und Google STUN. Beim direkten Spielen können die Beteiligten die IP-Adresse der Gegenseite sehen. Die Spieldaten sind zusätzlich hybrid verschlüsselt. Kein Mikrofon, keine Kamera.</p>
       <details><summary>Eigener TURN-Server (optional)</summary>
       <p class="duoNote">Für eingeschränkte Netze. Die Angaben bleiben in diesem Tab und werden nur für den gewählten Dienst verwendet.</p>
